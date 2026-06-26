@@ -52,6 +52,14 @@ CREATE INDEX IF NOT EXISTS idx_history_user
 
 ALTER TABLE search_history ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Users can manage their own history"
-  ON search_history FOR ALL
+CREATE POLICY "Users can view their own history"
+  ON search_history FOR SELECT
+  USING (auth.uid() = user_id);
+
+CREATE POLICY "Users can insert their own history"
+  ON search_history FOR INSERT
+  WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can delete their own history"
+  ON search_history FOR DELETE
   USING (auth.uid() = user_id);

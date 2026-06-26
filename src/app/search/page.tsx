@@ -30,7 +30,10 @@ export default function SearchPage() {
   }, [loadHistory]);
 
   const saveHistory = async (q: string, count: number) => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
     await supabase.from("search_history").insert({
+      user_id: user.id,
       query: q,
       result_count: count,
     });
