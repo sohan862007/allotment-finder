@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS students (
   branch_code TEXT NOT NULL,
   branch_name TEXT NOT NULL,
   allotment_round TEXT DEFAULT '1',
-  year INTEGER DEFAULT 2025
+  year INTEGER DEFAULT 2026
 );
 
 -- Trigram index for fast name search
